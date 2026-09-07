@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Chosen Palette: Warm Executive Sand & Slate (Light background #f8fafc, Slate #1e293b text/containers, Emerald #059669 accents, Indigo #4f46e5 highlights) -->
+<!-- Application Structure Plan: Designed as an executive portfolio dashboard prioritizing rapid exploration. Users can query all 32 portfolio deployments across mobile gaming, web engineering, EdTech/Web3, and growth marketing. Features dynamic search, category/platform cross-filtering, interactive metrics counters, Chart.js visual analytics, expandable modal spec drawers, and deep-dive thematic cards to facilitate immediate stakeholder understanding. -->
+<!-- Visualization & Content Choices: 
+  - Dynamic KPI Counters -> Instant focus on high-impact achievements (30+ Apps, Game of the Day Nominee, 700k+ Reach).
+  - Category Doughnut Chart (Chart.js/Canvas) -> Visualizes portfolio concentration across 4 core domains.
+  - Platform/Technology Bar Chart (Chart.js/Canvas) -> Shows distribution across iOS, Android, Web, and Coaching ecosystems.
+  - Portfolio Grid with Filter Pills & Live Search -> Enables frictionless discovery across all 32 products.
+  - Interactive Modal Drawers -> Provides full narrative descriptions, milestones, and platform specs on demand.
+  - NO SVG graphics or Mermaid JS used. Visual icons rendered via styled CSS Unicode glyphs and Tailwind shapes. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAK HASHMI | Executive Proof of Work & Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-slate-50 text-slate-800">
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-emerald-600/20">
+          SH
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-lg sm:text-xl leading-tight">SAK HASHMI</h1>
+          <p class="text-xs text-slate-500 font-medium">Tecno Zone Softwares • Serial Tech Entrepreneur</p>
+        </div>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#overview" class="hover:text-emerald-600 transition-colors">Overview</a>
+        <a href="#explorer" class="hover:text-emerald-600 transition-colors">Portfolio Explorer</a>
+        <a href="#analytics" class="hover:text-emerald-600 transition-colors">Analytics</a>
+        <a href="#pillars" class="hover:text-emerald-600 transition-colors">Business Pillars</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="https://linktr.ee/tecnozonepk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition-colors border border-emerald-200">
+          <span>🔗</span> linktr.ee/tecnozonepk
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Executive Overview Section -->
+  <section id="overview" class="bg-white border-b border-slate-200 py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-4">
+            <span>⚡ Est. 2015–2016</span>
+            <span class="text-emerald-400">•</span>
+            <span>Mobile, Web & Web3 Growth Specialist</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+            Executive Proof of Work & Portfolio
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+            Since 2015, SAK HASHMI has spearheaded product design, mobile app publishing, digital monetization, and growth strategies under <strong>Tecno Zone Softwares</strong> (formerly SA APPS). A serial entrepreneur with a track record spanning <strong>30+ published games and mobile apps</strong> (including a "Game of the Day" Nominee and Top 100 Featured utility), full-stack e-commerce architectures, and EdTech/Web3 community frameworks.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-500 font-medium">
+            <span class="px-2.5 py-1 bg-slate-100 rounded-md border border-slate-200">📱 Mobile App Publishing</span>
+            <span class="px-2.5 py-1 bg-slate-100 rounded-md border border-slate-200">🛍️ Shopify E-Commerce</span>
+            <span class="px-2.5 py-1 bg-slate-100 rounded-md border border-slate-200">🎓 EdTech & Freelance Coaching</span>
+            <span class="px-2.5 py-1 bg-slate-100 rounded-md border border-slate-200">🔗 Web3 & Crypto Education</span>
+          </div>
+        </div>
+
+        <!-- Dynamic KPI Stat Cards -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
+          <div onclick="filterCategory('mobile')" class="cursor-pointer bg-slate-50 hover:bg-emerald-50/60 p-4 rounded-xl border border-slate-200 hover:border-emerald-300 transition-all group">
+            <div class="text-emerald-600 text-xl mb-1">📱</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-emerald-600">30+</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Apps & Games</div>
+            <div class="text-[10px] text-emerald-600 font-medium mt-1">iOS & Android Published</div>
+          </div>
+
+          <div onclick="filterCategory('web')" class="cursor-pointer bg-slate-50 hover:bg-blue-50/60 p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition-all group">
+            <div class="text-blue-600 text-xl mb-1">🌐</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-blue-600">7+</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Web Platforms</div>
+            <div class="text-[10px] text-blue-600 font-medium mt-1">E-Com, Health & Agency</div>
+          </div>
+
+          <div onclick="filterCategory('edtech')" class="cursor-pointer bg-slate-50 hover:bg-indigo-50/60 p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-all group">
+            <div class="text-indigo-600 text-xl mb-1">🎓</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-indigo-600">100D</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Coaching System</div>
+            <div class="text-[10px] text-indigo-600 font-medium mt-1">Fiverr & PPH Blueprints</div>
+          </div>
+
+          <div onclick="filterCategory('growth')" class="cursor-pointer bg-slate-50 hover:bg-amber-50/60 p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition-all group">
+            <div class="text-amber-600 text-xl mb-1">🚀</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 group-hover:text-amber-600">700K+</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Audience Reach</div>
+            <div class="text-[10px] text-amber-600 font-medium mt-1">n8n & Social Growth</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Section: Portfolio Explorer Hub -->
+  <section id="explorer" class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow">
+    
+    <!-- Introductory Section Paragraph -->
+    <div class="mb-6 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+      <h3 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+        <span>🔍</span> Portfolio Explorer & Search Matrix
+      </h3>
+      <p class="text-sm text-slate-600">
+        Explore the comprehensive index of 32 digital assets created and managed by SAK Hashmi across mobile gaming, software utilities, full-stack websites, EdTech frameworks, and marketing case studies. Use the category filters, platform selector, or search bar below to filter results. Click any card to reveal full strategy notes and execution metrics.
+      </p>
+    </div>
+
+    <!-- Filter Controls Toolbar -->
+    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        
+        <!-- Search Input -->
+        <div class="relative flex-grow max-w-md">
+          <input type="text" id="searchInput" placeholder="Search by name, feature, or platform (e.g. Trivia, Shopify, Binance)..." 
+                 class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+          <div class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</div>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <button onclick="filterCategory('all')" id="tab-all" class="category-btn active px-3 py-2 rounded-lg bg-emerald-600 text-white shadow-sm transition-all">
+            All Assets (<span id="cnt-all">32</span>)
+          </button>
+          <button onclick="filterCategory('mobile')" id="tab-mobile" class="category-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            📱 Mobile & Games (<span id="cnt-mobile">17</span>)
+          </button>
+          <button onclick="filterCategory('web')" id="tab-web" class="category-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            🌐 Web & E-Com (<span id="cnt-web">7</span>)
+          </button>
+          <button onclick="filterCategory('edtech')" id="tab-edtech" class="category-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            🎓 EdTech & Web3 (<span id="cnt-edtech">5</span>)
+          </button>
+          <button onclick="filterCategory('growth')" id="tab-growth" class="category-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            🚀 Growth Strategy (<span id="cnt-growth">3</span>)
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Subcategory / Platform Secondary Filters -->
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-500 uppercase tracking-wider text-[11px]">Platform Filter:</span>
+          <select id="platformSelect" onchange="applyFilters()" class="bg-slate-50 border border-slate-300 text-slate-700 py-1 px-2.5 rounded-md font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500">
+            <option value="all">All Platforms</option>
+            <option value="iOS">iOS (App Store)</option>
+            <option value="Android">Android (Google Play)</option>
+            <option value="Web">Web / Full-Stack</option>
+            <option value="Coaching">Coaching & Zoom</option>
+          </select>
+        </div>
+
+        <div id="resultCountBadge" class="text-slate-500 font-medium">
+          Showing <span id="visibleCount" class="font-bold text-slate-800">32</span> items
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Generated dynamically by JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-16 text-center bg-white rounded-xl border border-dashed border-slate-300">
+      <div class="text-4xl mb-2">🔎</div>
+      <h4 class="text-lg font-bold text-slate-800 mb-1">No Matching Portfolio Items Found</h4>
+      <p class="text-sm text-slate-500 mb-4">Try adjusting your search terms or resetting the filter options.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition-colors">
+        Reset All Filters
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Section 2: Portfolio Visual Analytics & Insights -->
+  <section id="analytics" class="py-10 bg-slate-100/80 border-t border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Intro Paragraph -->
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+          <span>📊</span> Strategic Analytics & Deployment Composition
+        </h3>
+        <p class="text-sm sm:text-base text-slate-600 max-w-3xl">
+          This analytical section categorizes SAK Hashmi's technical track record. By mapping published mobile applications against web architectures, EdTech coaching blueprints, and automated growth engines, stakeholders can assess the full spectrum of digital monetization capabilities.
+        </p>
+      </div>
+
+      <!-- Charts Container Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Chart 1: Category Distribution -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h4 class="font-bold text-slate-900 text-base">Portfolio Distribution by Discipline</h4>
+              <p class="text-xs text-slate-500">Breakdown of 32 total projects across core business areas</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-md">Total: 32</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+            *Click on any slice in the chart to automatically filter the portfolio grid above.
+          </div>
+        </div>
+
+        <!-- Chart 2: Platform & Framework Matrix -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h4 class="font-bold text-slate-900 text-base">Platform & Architecture Focus</h4>
+              <p class="text-xs text-slate-500">Target deployment environment for published software</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-md">Multi-Platform</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="platformChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500 text-center">
+            *Includes iOS App Store, Google Play Store, Web Frameworks & Mentorship Networks.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Deep-Dive Business Pillars -->
+  <section id="pillars" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Intro Paragraph -->
+    <div class="mb-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h3 class="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+        <span>🏛️</span> Core Business Pillars & Strategy Breakdown
+      </h3>
+      <p class="text-sm sm:text-base text-slate-600">
+        Below is a structured breakdown of the 4 key business verticals operated under Tecno Zone Softwares and SAK Coaching. Each pillar outlines specific methodology, highlights, and featured deployments from the source report.
+      </p>
+    </div>
+
+    <!-- Pillars Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Pillar 1: Mobile Gaming & Apps -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold">
+              🎮
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900">Mobile Gaming & Publishing</h4>
+              <p class="text-xs text-emerald-700 font-semibold">SA APPS / Tecno Zone Softwares</p>
+            </div>
+          </div>
+          <span class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-1 rounded">17 Assets</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          A foundational track record of conceptualizing, designing, and publishing engaging iOS and Android applications across trivia, arcade physics, utility, and brain-training niches.
+        </p>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🧠 Trivia & Brain Teasers</span>
+              <span class="text-[10px] text-emerald-600 font-semibold">7 Apps</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Includes Game of the Day nominee "Guess WHAT AM I? Riddles", Idiom Trivia, Proverbs, and Memory Matchers.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🕹️ Arcade & Physics Thrillers</span>
+              <span class="text-[10px] text-emerald-600 font-semibold">6 Games</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Super Penguin, Ninja Egg, Ball Journey (tap-to-freeze mechanics), and Tilting Ants (accelerometer motion).</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>📱 Utility & Lifestyle Apps</span>
+              <span class="text-[10px] text-emerald-600 font-semibold">4 Apps</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Eid Mubarak (Top 100 App Store Featured), Passive Income Breakthrough guide, and Spin Wheel Rewards.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 2: Web & E-Commerce -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-2xl font-bold">
+              🌐
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900">E-Commerce & Full-Stack Web</h4>
+              <p class="text-xs text-blue-700 font-semibold">Tecno Zone Engineering</p>
+            </div>
+          </div>
+          <span class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-1 rounded">7 Deployments</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          End-to-end web architecture, Shopify store setups, specialized clinic platforms, agency portals, and static website frameworks built for long-term scalability.
+        </p>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🛍️ Ashi Collection & Shopify</span>
+              <span class="text-[10px] text-blue-600 font-semibold">Active 2025+</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Shopify e-commerce brand infrastructure and customized online storefront architecture.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>⚡ Metabee Solutions & Portals</span>
+              <span class="text-[10px] text-blue-600 font-semibold">30-Day Delivery</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Full digital marketing agency website, stylized link tree hub, and content blog completed in 30 days.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🏥 Dr. Faiza Homeo Clinic Platform</span>
+              <span class="text-[10px] text-blue-600 font-semibold">Specialized Health</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Online booking system and treatment platform for kidney stones, migraine, and specialized healthcare.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 3: EdTech & Web3 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-2xl font-bold">
+              🎓
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900">EdTech, Web3 & Mentorship</h4>
+              <p class="text-xs text-indigo-700 font-semibold">SAK Coaching / Prepreneurship</p>
+            </div>
+          </div>
+          <span class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-1 rounded">5 Systems</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          Empowering entrepreneurs, digital creators, and crypto traders through structured mentorship, 100-day execution roadmaps, and live community workshops.
+        </p>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🔗 Binance Academy Urdu & Crypto Cash Flow</span>
+              <span class="text-[10px] text-indigo-600 font-semibold">Community Hub</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Education on spot trading, yield farming, Solv staking, mining, and P2P security for Urdu speakers.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>⭐ Mastering Fiverr in 100 Dayz</span>
+              <span class="text-[10px] text-indigo-600 font-semibold">Be a Fiverr Rockstar</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">100-day execution program for gig optimization, buyer messaging, and Top-Rated Seller status with Saturday Zoom sessions.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>💼 Perfecting PeoplePerHour & Wealth Hub</span>
+              <span class="text-[10px] text-indigo-600 font-semibold">Agency Blueprint</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Advanced client acquisition, proposal writing, and asset monetization strategies for freelancers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 4: Growth Marketing & Automation -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl font-bold">
+              🚀
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-slate-900">Growth Marketing & Systems</h4>
+              <p class="text-xs text-amber-700 font-semibold">n8n Automation & Meta Ads</p>
+            </div>
+          </div>
+          <span class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-1 rounded">3 Studies</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          Translating organic reach, paid Meta campaigns, and automated workflow triggers into direct sales lift, brand equity, and lead conversion.
+        </p>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🌿 Hafiz Organic Nest Ads Campaign</span>
+              <span class="text-[10px] text-amber-600 font-semibold">Case Study</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">1-month strategic campaign boosting leads and sales uplift for pure organic products via FB, WhatsApp, & IG reels.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>🤖 Cross Writing Teaser Automation</span>
+              <span class="text-[10px] text-amber-600 font-semibold">n8n Workflows</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Automated content dispersal reaching 700k+ group members across Meta Business Suite for tool adoption.</p>
+          </div>
+
+          <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span>📈 Hafiz Organic Strategic Brand Plan</span>
+              <span class="text-[10px] text-amber-600 font-semibold">Social Strategy</span>
+            </div>
+            <p class="text-slate-500 mt-0.5">Dedicated content strategy maintaining consistent trust and active social presence for pure products.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Banner & Footer -->
+  <footer class="bg-slate-900 text-white mt-12 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
+          SH
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Ready to Build, Launch or Scale Your Venture?</h3>
+        <p class="text-slate-400 text-sm mb-6">
+          Partner with SAK Hashmi & Tecno Zone Softwares for mobile app publishing, full-stack website deployments, EdTech program setups, or n8n marketing automations.
+        </p>
+
+        <div class="flex flex-wrap justify-center items-center gap-3 text-xs sm:text-sm font-semibold mb-8">
+          <a href="https://linktr.ee/tecnozonepk" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg transition-colors">
+            🔗 Visit Portfolio Hub (linktr.ee/tecnozonepk)
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-500 border-t border-slate-800 pt-6">
+          &copy; 2015–2026 SAK HASHMI / Tecno Zone Softwares (formerly SA APPS). All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal Drawer -->
+  <div id="detailModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all flex flex-col max-h-[90vh]">
+      
+      <!-- Modal Header -->
+      <div class="p-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modalIcon" class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl font-bold">
+            📱
+          </div>
+          <div>
+            <span id="modalBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+              FEATURED
+            </span>
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 leading-tight mt-0.5">
+              Project Title
+            </h3>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 rounded-lg hover:bg-slate-200/50">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="p-6 space-y-4 overflow-y-auto custom-scrollbar">
+        <div>
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Description</h4>
+          <p id="modalDescription" class="text-sm text-slate-700 leading-relaxed">
+            Full project description...
+          </p>
+        </div>
+
+        <div id="modalHighlightBox" class="p-3 bg-amber-50 rounded-xl border border-amber-200/60">
+          <div class="text-xs font-bold text-amber-800 flex items-center gap-1.5">
+            <span>⭐ Key Milestone / Highlight</span>
+          </div>
+          <p id="modalHighlight" class="text-xs text-amber-900 font-medium mt-1">
+            Highlight details...
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 text-xs border-t border-slate-100">
+          <div>
+            <span class="text-slate-400 font-medium">Category:</span>
+            <p id="modalCategory" class="font-bold text-slate-800">Mobile Apps</p>
+          </div>
+          <div>
+            <span class="text-slate-400 font-medium">Platform / Stack:</span>
+            <p id="modalPlatform" class="font-bold text-slate-800">iOS App Store</p>
+          </div>
+          <div>
+            <span class="text-slate-400 font-medium">Domain:</span>
+            <p id="modalSubcategory" class="font-bold text-slate-800">Trivia & Brain Teasers</p>
+          </div>
+          <div>
+            <span class="text-slate-400 font-medium">Timeline:</span>
+            <p id="modalYear" class="font-bold text-slate-800">2016–Present</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-semibold transition-colors">
+          Close Details
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // Source Report Master Data Array (32 items)
+    const portfolioData = [
+      {
+        id: 'riddles-trivia',
+        title: 'Guess WHAT AM I? Riddles Trivia Quiz',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS',
+        highlight: 'Nominated as "Game of the Day" (July 7, 2016) by @DesignNominees',
+        badge: 'Award Nominee',
+        description: 'A highly challenging and addictive riddle guessing game for iPhone and iPad, teasing brains with hundreds of curated puzzles.',
+        year: '2016',
+        icon: '🧩'
+      },
+      {
+        id: 'country-capital',
+        title: 'Country and Capital Guessing Trivia Quiz',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS',
+        highlight: 'Geography-focused IQ preparation tool for test-takers',
+        badge: 'Educational',
+        description: 'A geography-focused word guessing game designed as a general knowledge and IQ preparation tool for test-takers and enthusiasts.',
+        year: '2016',
+        icon: '🌍'
+      },
+      {
+        id: 'idiom-trivia',
+        title: 'The Idiom Trivia Quiz Game',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS',
+        highlight: 'Endless English phrase comprehension trainer',
+        badge: 'Vocabulary',
+        description: 'An endless and challenging vocabulary game focused on mastering English idioms and phrase comprehension.',
+        year: '2016',
+        icon: '📖'
+      },
+      {
+        id: 'proverbs-trivia-1',
+        title: 'Proverbs Trivia Quiz (Edition I)',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS',
+        highlight: 'Intellectual brain-teaser with curated proverb sets',
+        badge: 'Educational',
+        description: 'A brain-teaser challenging intellect and English vocabulary through a vast set of proverbs.',
+        year: '2016',
+        icon: '💡'
+      },
+      {
+        id: 'proverbs-trivia-2',
+        title: 'Proverbs Trivia Quiz (Edition II)',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS',
+        highlight: 'Expanded proverb guessing and phrase completion',
+        badge: 'Educational',
+        description: 'Another challenging word guessing game educating users with common proverbs.',
+        year: '2016',
+        icon: '📚'
+      },
+      {
+        id: 'find-the-pair',
+        title: 'Find the Pair: Memory Matching Cards',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS',
+        highlight: 'Cognitive memory trainer targeting fruits, birds & animals',
+        badge: 'Brain Training',
+        description: 'A concentration matching trainer targeting fruits, birds, animals, furniture, and vegetables to enhance cognitive memory.',
+        year: '2016',
+        icon: '🃏'
+      },
+      {
+        id: 'tik-tak-toe',
+        title: 'Tik Tak Toe Free (Play & Win Edition)',
+        category: 'mobile',
+        subcategory: 'Trivia & Brain Teasers',
+        platform: 'iOS & Android',
+        highlight: 'In-game coin economy & unlockable custom UI skins',
+        badge: 'Innovation',
+        description: 'Innovative board game edition introducing an in-game coin economy and unlockable custom UI skins. Unique Idea by SAK & Team.',
+        year: '2016',
+        icon: '❌'
+      },
+      {
+        id: 'super-jumping-penguin',
+        title: 'Super Jumping Penguin Adventure Iceland',
+        category: 'mobile',
+        subcategory: 'Arcade & Physics',
+        platform: 'Android',
+        highlight: 'Custom Iceland level art & coin collection mechanics',
+        badge: 'Platformer',
+        description: 'An action-adventure platformer with optimized touch controls, coin collection mechanics, and detailed custom level art. Seek and collect all stolen coins.',
+        year: '2017',
+        icon: '🐧'
+      },
+      {
+        id: 'super-jumping-monkey',
+        title: 'Super Jumping Monkey Adventure',
+        category: 'mobile',
+        subcategory: 'Arcade & Physics',
+        platform: 'Android',
+        highlight: 'Fast-paced, super addictive jumping thriller',
+        badge: 'Arcade',
+        description: 'Fast-paced, super addictive adventure jumping thriller published freely on the Google Play store.',
+        year: '2017',
+        icon: '🐒'
+      },
+      {
+        id: 'ninja-egg',
+        title: 'Ninja Egg Jumping Adventure',
+        category: 'mobile',
+        subcategory: 'Arcade & Physics',
+        platform: 'Android',
+        highlight: 'Physics-based jumping engineered for session length',
+        badge: 'Physics',
+        description: 'Physics-based jumping thriller designed to maximize session length and user engagement. Try out the exciting adventures of this cheeky character.',
+        year: '2017',
+        icon: '🥚'
+      },
+      {
+        id: 'ball-journey',
+        title: 'Ball Journey: Endless Fun Arcade',
+        category: 'mobile',
+        subcategory: 'Arcade & Physics',
+        platform: 'Android',
+        highlight: 'Gravity mechanics & tap-to-freeze obstacles',
+        badge: 'Arcade Twist',
+        description: 'A gravity-style arcade game featuring randomized obstacles and tap-to-freeze mechanics to optimize player experience. Interesting and addictive game with a twist!',
+        year: '2017',
+        icon: '⚪'
+      },
+      {
+        id: 'tilting-ants',
+        title: 'Tilting Ants and Bugs Squash',
+        category: 'mobile',
+        subcategory: 'Arcade & Physics',
+        platform: 'Android',
+        highlight: 'Accelerometer-driven sensor gameplay physics',
+        badge: 'Motion Sensor',
+        description: 'An accelerometer-driven free arcade game using device motion sensors for interactive and dynamic gameplay physics. Immerse yourself into an insect world.',
+        year: '2017',
+        icon: '🐜'
+      },
+      {
+        id: 'zig-zag-zoe',
+        title: 'Zig Zag Zoe',
+        category: 'mobile',
+        subcategory: 'Arcade & Physics',
+        platform: 'iOS & Android',
+        highlight: 'Engineered for viral social engagement & reflex testing',
+        badge: 'Hardcore Casual',
+        description: 'Ultra-challenging casual arcade game engineered for viral social engagement and sharp reflex testing. I bet the most challenging arcade game ever built.',
+        year: '2017',
+        icon: '⚡'
+      },
+      {
+        id: 'eid-mubarak',
+        title: 'Eid Mubarak - Greet Everyone (Eid ul Fitr)',
+        category: 'mobile',
+        subcategory: 'Utility & Lifestyle',
+        platform: 'iOS',
+        highlight: 'Featured among Top 100 Best Eid Apps on iOS App Store',
+        badge: 'Top 100 Featured',
+        description: 'A personalization tool for custom greeting cards, personalized prayers, and inspirational text messages. Featured among the Top 100 Best Eid Apps on the iOS App Store.',
+        year: '2016',
+        icon: '🌙'
+      },
+      {
+        id: 'passive-income-breakthrough',
+        title: 'Passive Income Breakthrough',
+        category: 'mobile',
+        subcategory: 'Utility & Lifestyle',
+        platform: 'Android',
+        highlight: '21 validated strategies based on Warren Buffett principles',
+        badge: 'Financial Guide',
+        description: 'A curated, practical guide detailing 21 validated passive income strategies inspired by Warren Buffett\'s principles to achieve financial freedom. Tips and tricks to make it easier.',
+        year: '2018',
+        icon: '📈'
+      },
+      {
+        id: 'spin-wheel-money',
+        title: 'Spin Wheel And Make Money',
+        category: 'mobile',
+        subcategory: 'Utility & Lifestyle',
+        platform: 'Android',
+        highlight: 'Gamified rewards, daily spins & referral economy',
+        badge: 'Gamified Economy',
+        description: 'A gamified rewards application with daily lucky spins, referral tracking loops, and an integrated monetization economy. KILL TIME and MAKE MONEY.',
+        year: '2018',
+        icon: '🎡'
+      },
+      {
+        id: 'share-quotes',
+        title: 'Share Quotes - Words Of Wisdom',
+        category: 'mobile',
+        subcategory: 'Utility & Lifestyle',
+        platform: 'Android',
+        highlight: 'One-tap social status & profile cover creator',
+        badge: 'Social Utility',
+        description: 'Motivational quote aggregator enabling one-tap creation of social statuses, backgrounds, and profile covers. Use quotes as status or shared with friends.',
+        year: '2018',
+        icon: '💬'
+      },
+      {
+        id: 'ashi-collection',
+        title: 'Ashi Collection Store',
+        category: 'web',
+        subcategory: 'E-Commerce Architecture',
+        platform: 'Web',
+        highlight: 'Shopify storefront infrastructure & inventory architecture',
+        badge: 'Active 2025+',
+        description: 'Shopify e-commerce brand infrastructure and online storefront architecture. Associated with Tecno Zone Softwares.',
+        year: '2025',
+        icon: '🛍️'
+      },
+      {
+        id: 'metabee-solutions',
+        title: 'Metabee Solutions Website & Content Hub',
+        category: 'web',
+        subcategory: 'Agency & Corporate Portals',
+        platform: 'Web',
+        highlight: 'Full agency portal & link tree hub delivered in 30 days',
+        badge: 'Rapid Launch',
+        description: 'Designed and launched a complete digital marketing agency website, stylized link tree hub, and content blog delivered in 30 days. Transform your business with a stunning website.',
+        year: '2025',
+        icon: '🌐'
+      },
+      {
+        id: 'sa-apps-hub',
+        title: 'SA APPS Website & Corporate Hub',
+        category: 'web',
+        subcategory: 'Corporate Portals',
+        platform: 'Web',
+        highlight: 'Central portfolio distribution & app marketing hub since 2012',
+        badge: 'Legacy Pillar',
+        description: 'A central hub showcasing full app marketing, online apps promotion solutions, and portfolio distribution since October 2012.',
+        year: '2015',
+        icon: '🏢'
+      },
+      {
+        id: 'sahashmi-hub',
+        title: 'SAK Personal Consulting & Linktree Hub (linktr.ee/tecnozonepk)',
+        category: 'web',
+        subcategory: 'Consulting Portals',
+        platform: 'Web',
+        highlight: 'Personal business portfolio & Linktree hub',
+        badge: 'Executive Hub',
+        description: 'Central digital hub showcasing website development, app marketing solutions, social platforms, and direct executive consulting.',
+        year: '2020',
+        icon: '💼'
+      },
+      {
+        id: 'dr-faiza-clinic',
+        title: 'Dr. Faiza Homeo Clinic Platform',
+        category: 'web',
+        subcategory: 'Specialized Deployments',
+        platform: 'Web',
+        highlight: 'Online booking management for specialized treatments',
+        badge: 'Healthcare',
+        description: 'Healthcare clinic specialized in Homoeopathic Treatment specialized treatment for Kidney stones, migraine, cancer, physical & mental diseases online booking and management.',
+        year: '2023',
+        icon: '🏥'
+      },
+      {
+        id: 'learn-seo-biz',
+        title: 'Learn Seo Biz Website Setup',
+        category: 'web',
+        subcategory: 'Specialized Deployments',
+        platform: 'Web',
+        highlight: 'Trafficwave Auto Responder & custom WP theme',
+        badge: 'SEO & AutoResponder',
+        description: 'Trafficwave Auto Responder setup, custom WP theme, and header alignment for automated digital lead capture.',
+        year: '2022',
+        icon: '🔍'
+      },
+      {
+        id: 'essay-writing-services',
+        title: 'Essay Writing & Research Services Website',
+        category: 'web',
+        subcategory: 'Specialized Deployments',
+        platform: 'Web',
+        highlight: 'Full-stack setup linked with SIT SOL marketing',
+        badge: 'Academic Portal',
+        description: 'Full-stack website setup, linkage to social connect, SEO, and marketing management in collaboration with SIT SOL.',
+        year: '2021',
+        icon: '📝'
+      },
+      {
+        id: 'binance-academy-urdu',
+        title: 'Binance Academy Urdu & Crypto Cash Flow',
+        category: 'edtech',
+        subcategory: 'Web3 & Community Ecosystems',
+        platform: 'Coaching',
+        highlight: 'Urdu speaking community education on trading, yield & staking',
+        badge: 'Web3 Leader',
+        description: 'Community learning ecosystem focusing on spot trading, yield farming (FDUSD, USDC, Launchpool), P2P security, staking (Solv Staking), mining, and NFT minting for Urdu speakers.',
+        year: '2025',
+        icon: '🔗'
+      },
+      {
+        id: 'q2-90-day-plan',
+        title: 'Q2 90-Day Execution Action Plan',
+        category: 'edtech',
+        subcategory: 'Coaching Frameworks',
+        platform: 'Coaching',
+        highlight: 'Massive Action April–June 2025 crypto growth blueprint',
+        badge: 'Monetization Plan',
+        description: 'A structured monetization blueprint for crypto community growth and live Zoom trainings. MASSIVE ACTION! in 90 days.',
+        year: '2025',
+        icon: '🎯'
+      },
+      {
+        id: 'fiverr-rockstar',
+        title: 'Mastering Fiverr in 100 Dayz ("Be a Fiverr Rock Star")',
+        category: 'edtech',
+        subcategory: 'Freelance Mastery',
+        platform: 'Coaching',
+        highlight: '100-day execution program with Saturday live Zoom workshops',
+        badge: 'Top-Rated Blueprint',
+        description: '100-day execution program for gig optimization, buyer messaging, client management, and Top-Rated Seller status with live Saturday Zoom sessions. Associated with SAK Coaching.',
+        year: '2020',
+        icon: '⭐'
+      },
+      {
+        id: 'peopleperhour-100-days',
+        title: 'Perfecting PeoplePerHour in 100 Days',
+        category: 'edtech',
+        subcategory: 'Freelance Mastery',
+        platform: 'Coaching',
+        highlight: 'Advanced client acquisition & proposal writing framework',
+        badge: 'Agency Scalability',
+        description: 'Advanced client acquisition methodology focusing on proposal writing, hourly rate strategies, and digital agency scalability launched in Feb 2020.',
+        year: '2020',
+        icon: '⏱️'
+      },
+      {
+        id: 'unlock-digital-wealth',
+        title: 'Unlock Digital Wealth Platform',
+        category: 'edtech',
+        subcategory: 'Community Platforms',
+        platform: 'Web',
+        highlight: 'Asset monetization hub for digital creators',
+        badge: 'Community Hub',
+        description: 'A web preview platform and community hub dedicated to helping digital creators and entrepreneurs monetize assets under SAK Coaching.',
+        year: '2025',
+        icon: '🔓'
+      },
+      {
+        id: 'hafiz-organic-ads',
+        title: 'Hafiz Organic Nest Social Ads Campaign',
+        category: 'growth',
+        subcategory: 'Growth Marketing & Social Ads',
+        platform: 'Web',
+        highlight: '1-month strategic Meta campaign with direct sales uplift',
+        badge: 'Case Study',
+        description: '1-month social media strategic campaign boosting brand visibility, leads, and quantifiable sales uplift for organic products. Designed posts and reels for WhatsApp, FB, and Instagram.',
+        year: '2024',
+        icon: '🌿'
+      },
+      {
+        id: 'hafiz-organic-strategy',
+        title: 'Hafiz Organic Nest Social Presence & Strategy',
+        category: 'growth',
+        subcategory: 'Growth Marketing & Social Ads',
+        platform: 'Web',
+        highlight: 'Long-term organic social brand strategy',
+        badge: 'Brand Strategy',
+        description: 'A dedicated strategic plan focused on maintaining active social presence and trust-building for all pure products by Hafiz Organic Nest.',
+        year: '2024',
+        icon: '📊'
+      },
+      {
+        id: 'cross-writing-teaser',
+        title: 'Cross Writing Teaser Academic Writing System',
+        category: 'growth',
+        subcategory: 'n8n Workflow Automation',
+        platform: 'Web',
+        highlight: 'Automated content campaign reaching 700k+ group members',
+        badge: '700k+ Automation',
+        description: 'n8n workflow automation and strategic content campaign reaching 700k+ group members across Meta Business Suite for tool adoption.',
+        year: '2024',
+        icon: '🤖'
+      }
+    ];
+
+    // State Variables
+    let currentCategory = 'all';
+    let categoryChartInstance = null;
+    let platformChartInstance = null;
+
+    // DOM Ready Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrid(portfolioData);
+      initCharts();
+      setupEventListeners();
+    });
+
+    // Event Listeners Setup
+    function setupEventListeners() {
+      document.getElementById('searchInput').addEventListener('input', applyFilters);
+      
+      // Escape key closes modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // Modal overlay click closes modal
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeModal();
+      });
+    }
+
+    // Filter Logic
+    function applyFilters() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+      const selectedPlatform = document.getElementById('platformSelect').value;
+
+      const filtered = portfolioData.filter(item => {
+        // Category Filter
+        const categoryMatch = (currentCategory === 'all') || (item.category === currentCategory);
+
+        // Platform Filter
+        let platformMatch = true;
+        if (selectedPlatform !== 'all') {
+          platformMatch = item.platform.toLowerCase().includes(selectedPlatform.toLowerCase());
+        }
+
+        // Text Search Filter
+        let textMatch = true;
+        if (searchTerm !== '') {
+          textMatch = item.title.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm) ||
+                    item.highlight.toLowerCase().includes(searchTerm) ||
+                    item.subcategory.toLowerCase().includes(searchTerm) ||
+                    item.badge.toLowerCase().includes(searchTerm);
+        }
+
+        return categoryMatch && platformMatch && textMatch;
+      });
+
+      renderGrid(filtered);
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      
+      // Update Tab Styles
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`tab-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+      }
+
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('platformSelect').value = 'all';
+      filterCategory('all');
+    }
+
+    // Render Cards Grid
+    function renderGrid(items) {
+      const grid = document.getElementById('portfolioGrid');
+      const emptyState = document.getElementById('emptyState');
+      const visibleCount = document.getElementById('visibleCount');
+
+      visibleCount.textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items.map(item => {
+        let badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        if (item.category === 'web') badgeColor = 'bg-blue-100 text-blue-800 border-blue-200';
+        if (item.category === 'edtech') badgeColor = 'bg-indigo-100 text-indigo-800 border-indigo-200';
+        if (item.category === 'growth') badgeColor = 'bg-amber-100 text-amber-800 border-amber-200';
+
+        return `
+          <div onclick="openModal('${item.id}')" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-slate-300 transition-all cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${item.icon}</span>
+                  <div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeColor}">
+                      ${item.badge}
+                    </span>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">
+                  ${item.platform}
+                </span>
+              </div>
+
+              <h4 class="font-bold text-slate-900 text-base group-hover:text-emerald-600 transition-colors leading-snug mb-2">
+                ${item.title}
+              </h4>
+
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
+                ${item.description}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 font-medium flex items-center gap-1">
+                <span class="text-emerald-500">⚡</span> ${item.subcategory}
+              </span>
+              <span class="text-emerald-600 font-semibold group-hover:underline">
+                View Spec →
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal Operations
+    function openModal(id) {
+      const item = portfolioData.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('modalIcon').textContent = item.icon;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalDescription').textContent = item.description;
+      document.getElementById('modalHighlight').textContent = item.highlight;
+      document.getElementById('modalCategory').textContent = item.category.toUpperCase();
+      document.getElementById('modalPlatform').textContent = item.platform;
+      document.getElementById('modalSubcategory').textContent = item.subcategory;
+      document.getElementById('modalYear').textContent = item.year;
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // Chart.js Visualizations
+    function initCharts() {
+      // Data aggregations
+      const mobileCount = portfolioData.filter(i => i.category === 'mobile').length;
+      const webCount = portfolioData.filter(i => i.category === 'web').length;
+      const edtechCount = portfolioData.filter(i => i.category === 'edtech').length;
+      const growthCount = portfolioData.filter(i => i.category === 'growth').length;
+
+      // Category Chart (Doughnut)
+      const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+      categoryChartInstance = new Chart(ctxCategory, {
+        type: 'doughnut',
+        data: {
+          labels: ['Mobile Apps & Games', 'Web & E-Commerce', 'EdTech & Web3', 'Growth & Automation'],
+          datasets: [{
+            data: [mobileCount, webCount, edtechCount, growthCount],
+            backgroundColor: ['#059669', '#2563eb', '#4f46e5', '#d97706'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: { family: 'Inter', size: 11 },
+                usePointStyle: true,
+                padding: 15
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.label}: ${context.raw} Assets (${Math.round(context.raw/32*100)}%)`;
+                }
+              }
+            }
+          },
+          onClick: (evt, elements) => {
+            if (elements.length > 0) {
+              const index = elements[0].index;
+              const categories = ['mobile', 'web', 'edtech', 'growth'];
+              filterCategory(categories[index]);
+            }
+          }
+        }
+      });
+
+      // Platform Chart (Bar Chart)
+      const iosCount = portfolioData.filter(i => i.platform.includes('iOS')).length;
+      const androidCount = portfolioData.filter(i => i.platform.includes('Android')).length;
+      const webPlatformCount = portfolioData.filter(i => i.platform.includes('Web')).length;
+      const coachingCount = portfolioData.filter(i => i.platform.includes('Coaching')).length;
+
+      const ctxPlatform = document.getElementById('platformChart').getContext('2d');
+      platformChartInstance = new Chart(ctxPlatform, {
+        type: 'bar',
+        data: {
+          labels: ['iOS (App Store)', 'Android (Play Store)', 'Full-Stack Web', 'Coaching & Zoom'],
+          datasets: [{
+            label: 'Deployments',
+            data: [iosCount, androidCount, webPlatformCount, coachingCount],
+            backgroundColor: ['#0284c7', '#10b981', '#6366f1', '#f59e0b'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.raw} Active Deployments`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 2 }
+            },
+            x: {
+              ticks: {
+                font: { family: 'Inter', size: 10 }
+              }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
