@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tecno Zone Softwares – Startup and SaaS product studio</title>
+<meta name="description" content="Tecno Zone Softwares helps startups validate ideas, design products, build SaaS and mobile apps, and launch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041A33">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FA;--surface:#fff;--ink:#14213D;--muted:#52607A;--navy:#072644;--navy-deep:#041A33;--gold:#45CBD5;--gold-soft:#D8F3F6;--on-gold:#12203a;--focus:#072644;--line:#D9DFEA;--on-navy:#F4F6FA;--on-navy-muted:#B9C4DA;
+--hd:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--bd:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--surface:#16223A;--ink:#EEF2FA;--muted:#A5B1C9;--line:#27365A;--gold-soft:#0E3342;--navy-deep:#030F1E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1626;--surface:#16223A;--ink:#EEF2FA;--muted:#A5B1C9;--line:#27365A;--gold-soft:#0E3342;--navy-deep:#030F1E;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--bd);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy-deep);z-index:30}
+h1,h2,h3{font-family:var(--hd);line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header :focus-visible,.hero :focus-visible,.band :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--focus:#45CBD5}}
+:root[data-theme="dark"]{--focus:#45CBD5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-title{font-size:clamp(1.75rem,4.5vw,2.5rem);font-weight:800;max-width:20ch}
+.sec-sub{color:var(--muted);max-width:60ch;margin-top:12px}
+/* top bar */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy-deep);color:var(--on-navy)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:800 1.2rem var(--hd);text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--gold);color:var(--navy-deep);display:grid;place-items:center;font:800 .8rem var(--hd)}
+nav.top{display:none;gap:22px;align-items:center}
+nav.top a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-navy-muted)}
+nav.top a:hover{color:#fff}
+.icon-btn{background:none;border:1px solid #ffffff33;color:var(--on-navy);border-radius:10px;height:36px;padding:0 12px;font:600 .85rem var(--bd);cursor:pointer}
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);padding:56px 0 72px}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;max-width:15ch}
+.hero p.lead{color:var(--on-navy-muted);font-size:1.2rem;max-width:44ch;margin-top:18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:700 1rem var(--hd);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#12203a}
+.btn.ghost{border-color:#ffffff55;color:#fff;background:none}
+.btn.navy{background:var(--navy);color:#fff}
+.hero-grid{display:grid;gap:40px}
+/* ladder: the memorable element */
+.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ladder li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff1f;font:700 1.05rem var(--hd);margin-left:calc(var(--i)*18px)}
+.ladder li span{font:400 .9rem var(--bd);color:var(--on-navy-muted);margin-left:auto;text-align:right}
+.ladder li:last-child{background:var(--gold);color:#12203a;border-color:var(--gold)}
+.ladder li:last-child span{color:#0b3a45}
+.ladder-cap{margin-top:14px;color:var(--on-navy-muted);font-size:.95rem}
+/* journey */
+.phases{display:grid;gap:12px;margin-top:32px;grid-template-columns:1fr}
+.phase{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px}
+.phase b{font:700 1.05rem var(--hd);display:block}
+.phase span{color:var(--muted);font-size:.97rem}
+.note{margin-top:20px;font-size:.92rem;color:var(--muted)}
+/* audience */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .97rem var(--bd);cursor:pointer}
+.chip[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h3{font-size:1.4rem;font-weight:700}
+.panel ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.panel .next{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--gold-soft);color:var(--ink)}
+.panel .btn{margin-top:18px}
+/* services */
+.cards{display:grid;gap:14px;margin-top:32px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:1.2rem;font-weight:700}
+.card p{color:var(--muted);margin-top:8px;font-size:1rem}
+.card small{display:block;margin-top:12px;color:var(--ink);font-weight:600;font-size:.9rem}
+.card.lead-card{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.lead-card p,.card.lead-card small{color:var(--on-navy-muted)}
+/* process */
+.steps{list-style:none;counter-reset:s;margin:32px 0 0;padding:0;display:grid;gap:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 52px;border-left:2px solid var(--line);margin-left:16px}
+.steps li::before{content:counter(s);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 .9rem var(--hd)}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps b{font:700 1.1rem var(--hd);display:block}
+.steps span{color:var(--muted)}
+.steps li{padding-left:34px}
+.band{background:var(--navy-deep);color:var(--on-navy)}
+.band .sec-sub,.band .steps span{color:var(--on-navy-muted)}
+.band .steps li{border-color:#ffffff2b}
+.band .steps li::before{background:var(--gold);color:#12203a}
+/* contact */
+form{display:grid;gap:14px;margin-top:28px;max-width:560px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.status{min-height:1.5em;font-weight:600}
+footer{background:var(--navy-deep);color:var(--on-navy-muted);padding:36px 0 120px;font-size:.92rem}
+footer strong{color:#fff;font-family:var(--hd)}
+.install{display:none}
+/* mobile tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:6px 2px;text-decoration:none;color:var(--muted);font:600 .72rem var(--bd);border-radius:10px}
+.tabbar a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:var(--navy);background:var(--gold-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabbar a.on{color:var(--gold)}}
+:root[data-theme="dark"] .tabbar a.on{color:var(--gold)}
+@media (min-width:760px){
+ nav.top{display:flex}.tabbar{display:none}footer{padding-bottom:36px}
+ .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center}
+ .phases{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}
+ section{padding:88px 0}.wrap{padding:0 32px}
+}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:26;height:52px;padding:0 20px;border-radius:26px;border:0;background:#1F8A4C;color:#fff;font:700 .98rem var(--hd);cursor:pointer;box-shadow:0 6px 20px #0003}
+.chat{position:fixed;right:16px;bottom:calc(146px + env(safe-area-inset-bottom,0px));z-index:27;width:min(360px,calc(100vw - 32px));max-height:min(520px,calc(100vh - 220px));display:none;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #0004}
+.chat.open{display:flex}
+.chat-h{background:var(--navy-deep);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font:700 1rem var(--hd)}
+.chat-h button{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;min-width:36px;min-height:36px}
+.chat-log{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:.97rem;line-height:1.45}
+.msg.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--navy);color:#fff;align-self:flex-end}
+.chat-o{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.chat-o button,.chat-o a{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .88rem var(--bd);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chat-o .wa{background:#1F8A4C;border-color:#1F8A4C;color:#fff}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.social a{color:#fff;font-weight:600;text-decoration:none;border:1px solid #ffffff44;border-radius:999px;padding:8px 16px}
+@media (min-width:760px){.fab{bottom:24px}.chat{bottom:88px}}
+.team{display:grid;gap:14px;margin-top:32px}@media (min-width:760px){.team{grid-template-columns:repeat(2,1fr)}}.card .role{display:block;margin-top:4px;color:var(--muted);font-weight:600}.band .card{color:var(--ink)}.band .card .tag,.band .card p{color:var(--muted)}.band .fine{color:var(--on-navy-muted)}.logo{border-radius:50%;display:block}.social a.ic{display:grid;place-items:center;width:42px;height:42px;padding:0}.social .ic svg{width:20px;height:20px;fill:#fff}.grp{margin-top:36px}.grp h3{font:700 1.15rem var(--hd);margin:0 0 4px}.grp>p{color:var(--muted);margin:0 0 4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.95rem}.pk{display:grid;gap:14px;margin-top:20px}@media (min-width:760px){.pk.c3{grid-template-columns:repeat(3,1fr)}.pk.c1{grid-template-columns:1fr}}.pk .card h4{font:700 1.05rem var(--hd);margin:0 0 6px}.pk .card p{margin:0;color:var(--muted)}.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.price{margin-top:12px;font-weight:700}.work{display:grid;gap:14px;margin-top:28px}@media (min-width:640px){.work{grid-template-columns:repeat(2,1fr)}}@media (min-width:980px){.work{grid-template-columns:repeat(3,1fr)}}.work .card{padding:0;overflow:hidden}.work img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}.work .b{padding:16px 18px 18px}.work h3{margin:0 0 4px;font:700 1.05rem var(--hd)}.work p{margin:0;color:var(--muted);font-size:.95rem}.work a{display:inline-block;margin-top:8px;font-weight:600}.fine{margin-top:14px;font-size:.92rem;color:var(--muted);max-width:60ch}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  
+  <a class="brand" href="#top"><img class="logo" src="assets/logo.png" alt="" width="36" height="36">Tecno Zone Softwares</a>
+  <nav class="top" aria-label="Main">
+   <a href="#services">Services</a><a href="#packages">Packages</a><a href="#work">Work</a><a href="#team">Team</a>
+   <a class="btn gold" style="min-height:38px;padding:0 16px;font-size:.9rem" href="#contact">Tell us your idea</a>
+  </nav>
+  <div style="display:flex;gap:8px">
+   <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <h1>From startup idea to a product people use.</h1>
+   <p class="lead">Tecno Zone Softwares helps founders validate an idea, design the product, build the SaaS or mobile app, and get it in front of its first users.</p>
+   <div class="cta-row">
+    <a class="btn gold" href="#contact">Tell us your idea</a>
+    <a class="btn ghost" href="#packages">See startup packages</a>
+   </div>
+  </div>
+  <div>
+   <ol class="ladder" aria-label="How a project moves">
+    <li style="--i:0">Transform<span>validate the idea, map the product</span></li>
+    <li style="--i:1">Zoom<span>design, build and launch the MVP</span></li>
+    <li style="--i:2">Scale<span>market it and improve from real use</span></li>
+   </ol>
+   <p class="ladder-cap">Every project starts with a written scope.</p>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <h2 class="sec-title">One team for the whole product</h2>
+  <p class="sec-sub">Ten services in three groups. What is included is agreed in the scope before work starts.</p>
+  <div class="grp"><h3>Build</h3><p>Software that works on day one and can grow.</p>
+   <div class="cards">
+    <div class="card lead-card"><h3>SaaS Development</h3><p>Subscription products with accounts, dashboards and billing-ready foundations.</p></div>
+    <div class="card"><h3>Mobile Application Development</h3><p>Android and iOS apps, from first screens to store release.</p></div>
+    <div class="card"><h3>Web Development</h3><p>Fast, maintainable web apps and sites.</p></div>
+    <div class="card"><h3>WordPress Design</h3><p>Content sites and landing pages you can edit yourself.</p></div>
+   </div></div>
+  <div class="grp"><h3>Design</h3><p>Interfaces shaped by how real users behave.</p>
+   <div class="cards">
+    <div class="card"><h3>User Experience Design</h3><p>Flows, wireframes and prototypes before any code is written.</p></div>
+    <div class="card"><h3>UX Research</h3><p>Interviews and usability checks to learn what users actually need.</p></div>
+    <div class="card"><h3>Web Design</h3><p>Clear, consistent visual design for websites and web apps.</p></div>
+   </div></div>
+  <div class="grp"><h3>Grow</h3><p>Help the right people find the product.</p>
+   <div class="cards">
+    <div class="card"><h3>Product Marketing</h3><p>Positioning, messaging and launch plans.</p></div>
+    <div class="card"><h3>Search Engine Marketing</h3><p>Search campaigns set up around your target customers.</p></div>
+    <div class="card"><h3>Advertising</h3><p>Campaign set-up and creative for paid channels.</p></div>
+   </div></div>
+ </div>
+</section>
+
+<section id="packages" class="band">
+ <div class="wrap">
+  <h2 class="sec-title">Startup packages</h2>
+  <p class="sec-sub">Two ways to start. Price and timeline are confirmed in writing after we understand your project.</p>
+  <div class="pk c1">
+   <div class="card"><span class="tag">Design</span><h4>Mobile App UI/UX Design</h4><p>Screens and a clickable prototype for your app, designed around how people will use it, with a hand-off your developers can build from.</p><p class="price">Price on request</p></div>
+  </div>
+  <h3 style="margin:28px 0 0;font:700 1.15rem var(--hd)">Idea to MVP Launch Blueprint</h3>
+  <p class="sec-sub" style="margin-top:6px">Three stages. Start at the one that matches where your idea is today.</p>
+  <div class="pk c3">
+   <div class="card"><span class="tag">Stage 1</span><h4>App Idea Validation and Roadmap</h4><p>Test whether the problem is real, define who it is for and agree a first roadmap.</p><p class="price">Price on request</p></div>
+   <div class="card"><span class="tag">Stage 2</span><h4>Detailed MVP Specification</h4><p>A written specification of what the first version includes, so it can be built and quoted accurately.</p><p class="price">Price on request</p></div>
+   <div class="card"><span class="tag">Stage 3</span><h4>Product Strategy and Launch Blueprint</h4><p>Product strategy, launch plan and next steps from MVP to first users.</p><p class="price">Price on request</p></div>
+  </div>
+  <p class="fine">Packages are led by Syeda Jehan. Build work such as SaaS or mobile development is quoted separately after the specification.</p>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <h2 class="sec-title">Earlier work</h2>
+  <p class="sec-sub">Apps published by our team lead on the App Store ecosystem and Amazon Appstore, plus web and e-commerce builds.</p>
+  <div class="work">
+   <div class="card"><img src="assets/work/banner-ball-journey.webp" alt="Ball Journey feature graphic" loading="lazy"><div class="b"><h3>Ball Journey</h3><p>iOS arcade game with a leaderboard.</p><a href="https://www.codester.com/items/12150/ball-journey-ios-source-code" target="_blank" rel="noopener">View listing</a></div></div>
+   <div class="card"><img src="assets/work/banner-proverbs-trivia-quiz.webp" alt="Proverbs Trivia Quiz feature graphic" loading="lazy"><div class="b"><h3>Proverbs Trivia Quiz</h3><p>iOS word-guessing game built around proverbs.</p><a href="https://www.codester.com/items/12139/proverbs-trivia-quiz-ios-source-code" target="_blank" rel="noopener">View listing</a></div></div>
+   <div class="card"><img src="assets/work/banner-riddles-trivia-quiz.webp" alt="Riddles Trivia Quiz feature graphic" loading="lazy"><div class="b"><h3>Riddles Trivia Quiz</h3><p>Word-guessing game for iPhone and iPad.</p><a href="https://www.codester.com/items/12138/riddles-trivia-quiz-word-game-ios-source-code" target="_blank" rel="noopener">View listing</a></div></div>
+   <div class="card"><img src="assets/work/banner-find-the-pair.webp" alt="Find the Pairs feature graphic" loading="lazy"><div class="b"><h3>Find the Pairs</h3><p>Memory-matching game for iPhone.</p><a href="https://www.codester.com/items/12079/find-the-pairs-ios-source-code" target="_blank" rel="noopener">View listing</a></div></div>
+   <div class="card"><img src="assets/work/banner-8192.webp" alt="8192 Number Puzzle Challenge feature graphic" loading="lazy"><div class="b"><h3>8192 Number Puzzle Challenge</h3><p>2048-style puzzle with multiple grid sizes.</p><a href="https://www.codester.com/items/12149/8192-number-puzzle-challenge-ios-source-code" target="_blank" rel="noopener">View listing</a></div></div>
+   <div class="card"><img src="assets/work/splash-witch-buster.webp" alt="Witch Buster splash screen" loading="lazy"><div class="b"><h3>Witch Buster</h3><p>Android game on the Amazon Appstore.</p><a href="https://www.amazon.com/dp/B019HS4YJI" target="_blank" rel="noopener">View listing</a></div></div>
+  </div>
+  <div class="chips" aria-label="More work"><span class="chip">Metabee Solutions, agency website and biolink hub</span><span class="chip">Ashi Collection Store, Shopify store</span><span class="chip">Dr Faiza Homeo Clinic, online consultation site</span></div>
+ </div>
+</section>
+
+<section id="process" class="band">
+ <div class="wrap">
+  <h2 class="sec-title">How we work</h2>
+  <p class="sec-sub">A clear scope keeps timelines, costs and expectations aligned.</p>
+  <ol class="steps">
+   <li><b>Listen</b><span>Your goal, your users and your constraints.</span></li>
+   <li><b>Scope</b><span>What is included, what is not, and what done looks like.</span></li>
+   <li><b>Quote</b><span>Price and timeline confirmed in writing before work starts.</span></li>
+   <li><b>Build</b><span>Regular check-ins and working versions you can review.</span></li>
+   <li><b>Launch</b><span>Release, store listing and handover.</span></li>
+   <li><b>Improve</b><span>Fixes and next steps based on real use.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section id="team">
+ <div class="wrap">
+  <h2 class="sec-title">Led by Syeda Jehan and Yousuf Bari</h2>
+  <p class="sec-sub">With our delivery teams for software, mobile and automation.</p>
+  <div class="team">
+   <!-- Add job titles and short bios when confirmed -->
+   <div class="card"><h3>Yousuf Bari</h3><span class="role">Founder</span></div>
+   <div class="card"><h3>Syeda Jehan</h3><span class="role">Mobile App and MVP Launch Specialist</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <h2 class="sec-title">Tell us your idea</h2>
+  <p class="sec-sub">Share your goal and we will reply with the questions we need to scope it.</p>
+  <form id="form" novalidate>
+   <label>Your name<input name="n" autocomplete="name"></label>
+   <label>WhatsApp number with country code<input name="p" inputmode="tel" placeholder="+92 300 1234567" autocomplete="tel"></label>
+   <label>What do you need?
+    <select name="s"><option>Idea to MVP Launch Blueprint</option><option>Mobile app UI/UX design</option><option>SaaS development</option><option>Mobile app development</option><option>Web development or design</option><option>UX research</option><option>Marketing or advertising</option><option>Something else</option></select>
+   </label>
+   <label>Your goal<textarea name="m"></textarea></label>
+   <button class="btn gold" type="submit">Send on WhatsApp</button>
+   <p class="status" id="status" role="status"></p>
+  </form>
+  <p class="fine">Scope, price and timeline are confirmed in writing before work starts. We do not guarantee outcomes such as downloads, rankings, leads or revenue.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><strong>Tecno Zone Softwares</strong></p>
+  <p style="margin-top:8px">Transform. Zoom. Scale. Startup and SaaS product studio.</p>
+  <p style="margin-top:8px">Karachi, Pakistan</p>
+  <p style="margin-top:8px">Learning or LinkedIn coaching? Visit <a href="https://sakhi-pk.github.io/coaching/">SAK Coaching</a>.</p>
+  <div class="social">
+   <a href="https://wa.me/923313506805" target="_blank" rel="noopener">WhatsApp</a>
+   <a class="ic" href="https://www.linkedin.com/company/tecnozonepk/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a><a class="ic" href="https://www.instagram.com/tecnozonepk/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a><a class="ic" href="https://www.youtube.com/@tecnozonepk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a class="ic" href="https://www.tiktok.com/@tecnozonepk" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2h-3.2v13.2a2.8 2.8 0 1 1-2-2.7V9.2a6 6 0 1 0 5.2 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8A4.3 4.3 0 0 1 16.5 2z"/></svg></a><a class="ic" href="https://www.pinterest.com/tecnozonepk/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.5 2.1-.8 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.5 2.1-4.5 4.3 0 .9.3 1.8.7 2.3.1.1.1.2.1.3l-.3 1.1c0 .2-.1.2-.3.1-1.2-.6-2-2.400-2-3.900 0-3.200 2.300-6.100 6.700-6.100 3.500 0 6.200 2.500 6.200 5.800 0 3.500-2.200 6.300-5.200 6.300-1 0-2-.5-2.300-1.100l-.6 2.400c-.2.900-.8 2-1.300 2.700A10 10 0 1 0 12 2z"/></svg></a><a class="ic" href="https://www.facebook.com/tecnozonefb" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.2c0-.9.2-1.200 1.200-1.200H17V2h-2.600C11.500 2 10 3.600 10 6v2H7.500v3H10v11h4V11h2.700l.4-3z"/></svg></a>
+   <a href="https://linktr.ee/tecnozonepk" target="_blank" rel="noopener">All links</a>
+  </div>
+ </div>
+</footer>
+
+<nav class="tabbar" aria-label="App navigation">
+ <a href="#top" data-s="top"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#services" data-s="services"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Services</a>
+ <a href="#packages" data-s="packages"><svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-11"/><path d="M15 6h5v5"/></svg>Packages</a>
+ <a href="#team" data-s="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg>Team</a>
+ <a href="#contact" data-s="contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Contact</a>
+</nav>
+
+<script>
+var root=document.documentElement;
+document.getElementById('theme').addEventListener('click',function(){
+ var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+ root.dataset.theme=dark?'light':'dark';
+});
+document.getElementById('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ var f=e.target,st=document.getElementById('status');
+ if(!f.n.value.trim()||!f.m.value.trim()){st.textContent='Please add your name and your goal.';return}
+ if(!/^\+\d{7,15}$/.test(f.p.value.replace(/[\s-]/g,''))){st.textContent='Please enter your WhatsApp number with country code, for example +92 300 1234567.';return}
+ var t='Hello Tecno Zone Softwares,\nName: '+f.n.value.trim()+'\nNeed: '+f.s.value+'\nWhatsApp: '+f.p.value.trim()+'\nGoal: '+f.m.value.trim();
+ window.open('https://wa.me/923313506805?text='+encodeURIComponent(t),'_blank','noopener');
+ st.textContent='Opening WhatsApp. Press send there to submit your message.';
+});
+// PRICING PENDING: prices are not published. Add confirmed prices to the .price lines when approved.
+var tabs=document.querySelectorAll('.tabbar a');
+var ids=['top','services','packages','work','team','contact'];
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.s===x.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+ ids.forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)});
+}
+</script>
+</body>
+</html>
